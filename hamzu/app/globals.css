@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0e1b16;
+  color: #ede6d6;
+}
+
+::selection {
+  background: #b8843c;
+  color: #0e1b16;
+}
+
+/* visible keyboard focus, kept intentional rather than removed */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #d4a96a;
+  outline-offset: 3px;
+}
+
+.hairline {
+  background: linear-gradient(90deg, rgba(58, 74, 62, 0) 0%, #3a4a3e 50%, rgba(58, 74, 62, 0) 100%);
+  height: 1px;
+  width: 100%;
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.in-view {
+  animation: fadeUp 0.9s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
